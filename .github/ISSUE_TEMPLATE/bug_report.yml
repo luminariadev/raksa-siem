@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a reproducible bug or false positive/negative in raksa-siem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping improve raksa-siem! Please provide reproducible details below.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug, unexpected behavior, or false positive/negative.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact CLI command, config snippet (redact secrets), and OS/version.
+      placeholder: |
+        raksa-siem --version
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, architecture, and release tag (e.g. Ubuntu 24.04 x86_64, v0.3.0).
+    validations:
+      required: true

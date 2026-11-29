@@ -1,0 +1,17 @@
+name: Feature or Rule Request
+description: Propose a new detection rule, flag, or enhancement for raksa-siem
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe the defense gap, workflow improvement, or new standard rule.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Expected CLI flags, MCP parameters, or Raksa Finding Schema v1 mapping.

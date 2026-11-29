@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Discussions
+    url: https://github.com/luminariadev/raksa-siem/discussions
+    about: Ask usage questions, share setups, or discuss ideas in GitHub Discussions.
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/luminariadev/raksa-siem/security/advisories/new
+    about: Report security vulnerabilities privately via GitHub Security Advisories.
