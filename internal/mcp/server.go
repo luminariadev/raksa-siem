@@ -48,10 +48,18 @@ type rpcResponse struct {
 	Error   *rpcError       `json:"error,omitempty"`
 }
 
+type toolAnnotations struct {
+	ReadOnlyHint    bool `json:"readOnlyHint"`
+	DestructiveHint bool `json:"destructiveHint"`
+	IdempotentHint  bool `json:"idempotentHint"`
+	OpenWorldHint   bool `json:"openWorldHint"`
+}
+
 type toolDefinition struct {
-	Name        string         `json:"name"`
-	Description string         `json:"description"`
-	InputSchema map[string]any `json:"inputSchema"`
+	Name        string          `json:"name"`
+	Description string          `json:"description"`
+	InputSchema map[string]any  `json:"inputSchema"`
+	Annotations toolAnnotations `json:"annotations"`
 }
 
 type toolCallParams struct {
@@ -184,6 +192,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"module": map[string]any{"type": "string", "description": "Optional module filter: auth, web-net, correlation, ops, custom, policy"},
 				},
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
+			},
 		},
 		{
 			Name:        "siem_analyze_logs",
@@ -201,6 +215,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"asset_paths":        map[string]any{"type": "array", "items": map[string]any{"type": "string"}},
 				},
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
+			},
 		},
 		{
 			Name:        "siem_correlate_reports",
@@ -214,6 +234,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"threat_intel_paths": map[string]any{"type": "array", "items": map[string]any{"type": "string"}},
 				},
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
+			},
 		},
 		{
 			Name:        "siem_normalize_events",
@@ -226,6 +252,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"format":  map[string]any{"type": "string"},
 					"limit":   map[string]any{"type": "integer"},
 				},
+			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
 			},
 		},
 		{
@@ -245,6 +277,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"limit":   map[string]any{"type": "integer"},
 				},
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
+			},
 		},
 		{
 			Name:        "siem_verify_rules",
@@ -255,6 +293,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"policy_path": map[string]any{"type": "string"},
 				},
 				"required": []string{"policy_path"},
+			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
 			},
 		},
 		{
@@ -267,6 +311,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"group_key": map[string]any{"type": "string"},
 				},
 				"required": []string{"rule_id", "group_key"},
+			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    false,
+				DestructiveHint: false,
+				IdempotentHint:  false,
+				OpenWorldHint:   false,
 			},
 		},
 		{
@@ -283,6 +333,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"limit":      map[string]any{"type": "integer"},
 				},
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
+			},
 		},
 		{
 			Name:        "siem_verify_sigma",
@@ -293,6 +349,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"path":  map[string]any{"type": "string"},
 					"paths": map[string]any{"type": "array", "items": map[string]any{"type": "string"}},
 				},
+			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
 			},
 		},
 		{
@@ -310,6 +372,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 				},
 				"required": []string{"threat_intel_paths"},
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
+			},
 		},
 		{
 			Name:        "siem_verify_ledger",
@@ -320,6 +388,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"dir": map[string]any{"type": "string", "description": "Path to segmented ledger directory"},
 				},
 				"required": []string{"dir"},
+			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
 			},
 		},
 		{
@@ -336,6 +410,12 @@ func (s *Server) toolDefinitions() []toolDefinition {
 					"note":       map[string]any{"type": "string"},
 				},
 				"required": []string{"dir", "finding_id", "status"},
+			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    false,
+				DestructiveHint: false,
+				IdempotentHint:  false,
+				OpenWorldHint:   false,
 			},
 		},
 	}

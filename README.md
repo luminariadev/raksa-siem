@@ -5,6 +5,7 @@
 [![GitHub Release](https://img.shields.io/github/v/release/luminariadev/raksa-siem)](https://github.com/luminariadev/raksa-siem/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Go](https://img.shields.io/badge/go-1.24%2B-00ADD8.svg)](https://go.dev/)
+[![Go Report Card](https://goreportcard.com/badge/github.com/luminariadev/raksa-siem)](https://goreportcard.com/report/github.com/luminariadev/raksa-siem)
 [![Python SDK 3.11+](https://img.shields.io/badge/python%20sdk-3.11%2B-3776ab.svg)](sdk/python/README.md)
 [![SARIF 2.1.0](https://img.shields.io/badge/SARIF-2.1.0-4c1.svg)](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html)
 [![MCP](https://img.shields.io/badge/MCP-12%20tools-6f42c1.svg)](#mcp-server-integration-raksa-siem-mcp)

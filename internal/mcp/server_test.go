@@ -127,6 +127,12 @@ func TestMCPServeAllTwelveTools(t *testing.T) {
 	if err := json.Unmarshal([]byte(lines[1]), &listResp); err != nil || len(listResp.Result.Tools) != 12 {
 		t.Fatalf("expected 12 MCP tools, got %d err=%v", len(listResp.Result.Tools), err)
 	}
+	for _, tool := range listResp.Result.Tools {
+		wantReadOnly := tool.Name != "siem_check_suppression" && tool.Name != "siem_triage_case"
+		if tool.Annotations.ReadOnlyHint != wantReadOnly || tool.Annotations.DestructiveHint || tool.Annotations.IdempotentHint != wantReadOnly || tool.Annotations.OpenWorldHint {
+			t.Fatalf("unexpected annotations on %s: %+v (want readOnly/idempotent=%v)", tool.Name, tool.Annotations, wantReadOnly)
+		}
+	}
 
 	// Verify analyze returned SIEM-001, suppression 1st allowed 2nd suppressed, query found SIEM-001
 	if !strings.Contains(lines[3], "SIEM-001") {
